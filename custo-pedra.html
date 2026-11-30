@@ -420,6 +420,8 @@ html[data-tema="escuro"]:not(.tema-ok) body{opacity:0;animation:temaMostra 0s 1.
     <a class="ngrp" href="index.html#medicoes"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Acompanhamento de medições<svg class="chv" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></a>
     <div class="ngrp cur open"><svg viewBox="0 0 24 24"><path d="M2 20h20L15 8l-3.5 5L9 10z"/><circle cx="17.5" cy="5" r="1.6"/></svg>Custo da pedra<svg class="chv" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></div>
     <div class="nsub"><nav class="nav" id="nav"></nav></div>
+    <a class="ngrp" href="index.html#saldo"><svg viewBox="0 0 24 24"><path d="M2 19h20"/><path d="M3 19l5-8 4 5 3-4 6 7"/></svg>Saldo da obra<svg class="chv" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></a>
+    <a class="ngrp" href="index.html#producao"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Produção mensal<svg class="chv" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></a>
   </div>
   <div class="navlbl">Legenda</div>
   <div class="legside" id="legside"></div>
@@ -1361,7 +1363,7 @@ function fmtAtu(iso){if(!iso)return '';var so=/^\d{4}-\d{2}-\d{2}$/.test(iso),d=
 </script>
 <script>
 /* ===== aviso de atualização do site (versao.json) ===== */
-(function(){var FILE="custo-pedra.html",MYV="2026-11-24-2030";
+(function(){var FILE="custo-pedra.html",MYV="2026-11-30-1600";
   if(/[?&]embed=1/.test(location.search))return; /* aberto dentro do index: quem avisa é o index */
   window.SITE_VER={file:FILE,v:MYV,pub:null};var bar=null;
   function mostra(){if(bar)return;bar=document.createElement('div');bar.id='updBar';bar.setAttribute('role','status');
@@ -1369,7 +1371,7 @@ function fmtAtu(iso){if(!iso)return '';var so=/^\d{4}-\d{2}-\d{2}$/.test(iso),d=
     document.body.appendChild(bar);requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('on');});});
     bar.querySelector('button').onclick=atualiza;}
   function atualiza(){if(bar)bar.classList.add('busy');
-    var fs=['index.html','custo-pedra.html','saldo.html','versao.json'].map(function(f){return fetch(f,{cache:'reload'}).catch(function(){});});
+    var fs=['index.html','custo-pedra.html','saldo.html','producao.html','versao.json'].map(function(f){return fetch(f,{cache:'reload'}).catch(function(){});});
     var fim=function(){var u=new URL(location.href);u.searchParams.set('v',Date.now().toString(36));location.replace(u.toString());};
     Promise.all(fs).then(fim,fim);setTimeout(fim,8000);}
   function checa(){fetch('versao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
