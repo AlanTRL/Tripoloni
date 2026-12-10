@@ -847,8 +847,13 @@ function renderPav(){
   let out='';
   if(D.DB){D.DB.forEach(b=>{const ii=di.filter(i=>i>=b.i0&&i<b.i0+b.n);if(!ii.length)return;const CH=fine?70:200;
       out+=`<div class="oaeb"><div class="oaeh"><b>${esc(b.nome)}</b><span>${b.n} estacas</span></div><div class="lays oael">${layCards(b.L)}</div>`;
-      const np=Math.ceil(ii.length/CH),sz=Math.ceil(ii.length/np);
-      for(let c=0,k=1;c<ii.length;c+=sz,k++)out+=rtSvg('Avanço por estaca'+(np>1?` · parte ${k}`:''),ii.slice(c,c+sz),DP,LD,LABD,fine);
+      /* partes sem cortar ramo: os ramos vão inteiros para a mesma parte; só um ramo maior que a linha é dividido em partes iguais */
+      const rams=[];ii.forEach(i=>{const k=DP[i].k,u=rams[rams.length-1];if(u&&u.k===k)u.ii.push(i);else rams.push({k:k,ii:[i]});});
+      const parts=[];let cur=[];
+      rams.forEach(r=>{if(r.ii.length>CH){if(cur.length){parts.push(cur);cur=[];}const np=Math.ceil(r.ii.length/CH),sz=Math.ceil(r.ii.length/np);for(let c=0;c<r.ii.length;c+=sz)parts.push(r.ii.slice(c,c+sz));return;}
+        if(cur.length+r.ii.length>CH){parts.push(cur);cur=[];}cur=cur.concat(r.ii);});
+      if(cur.length)parts.push(cur);
+      parts.forEach((pt,k)=>{out+=rtSvg('Avanço por estaca'+(parts.length>1?` · parte ${k+1}`:''),pt,DP,LD,LABD,fine);});
       out+='</div>';});}
   else{const dg=[['Dispositivo 1 · km 249','249'],['Dispositivo 2 · km 255','255'],['Dispositivo 3 · km 257','257'],['Dispositivo 4 · km 261','261']];
     dg.forEach(([t,k])=>{const ii=di.filter(i=>DP[i].k.startsWith(k+' '));const CH=fine?70:200;
@@ -1755,7 +1760,7 @@ window.saldoExportarOAE=function(btn){var N=window.NUVEM_SALDO,txt=btn&&btn.inne
 </script>
 <script>
 /* ===== aviso de atualização do site (versao.json) ===== */
-(function(){var FILE="saldo.html",MYV="2026-12-10-1700";
+(function(){var FILE="saldo.html",MYV="2026-12-10-1800";
   if(/[?&]embed=1/.test(location.search))return; /* aberto dentro do index: quem avisa é o index */
   window.SITE_VER={file:FILE,v:MYV,pub:null};var bar=null;
   function mostra(){if(bar)return;bar=document.createElement('div');bar.id='updBar';bar.setAttribute('role','status');

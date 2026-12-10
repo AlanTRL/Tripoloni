@@ -902,6 +902,15 @@ html[data-tema="escuro"]:not(.tema-ok) body{opacity:0;animation:temaMostra 0s 1.
    <circle class="dot" cx="54" cy="26" r="2.4"/></svg></span><span class="tt">Produção mensal</span><span class="st"><span id="capaProd">Carregando…</span></span><span class="go"><svg class="aw" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       <div class="rb"><div><p>Controle de produção semanal do mês: quantidades e valores por semana, acumulado do mês e as planilhas de cada mês.</p></div></div>
     </button>
+    <button type="button" class="cc row hv" data-go="hist">
+      <div class="rh"><span class="n">06</span><span class="ic"><svg class="ill" viewBox="0 0 64 64">
+   <path class="dr" pathLength="1" d="M8 54h50M8 54V10"/>
+   <rect class="ly l1" x="14" y="36" width="8" height="18" rx="1"/><rect class="ly l2" x="26" y="26" width="8" height="28" rx="1"/><rect class="ly l3" x="38" y="18" width="8" height="36" rx="1"/>
+   <path class="ck c1" pathLength="1" d="M50 22a3 3 0 1 0 0-.1M46 32c0-3 2-5 4-5s4 2 4 5"/>
+   <path class="cv" pathLength="1" d="M14 32L28 22 40 15 54 11"/>
+   <circle class="dot" cx="54" cy="11" r="2.4"/></svg></span><span class="tt">Histogramas</span><span class="st"><span id="capaHist">Mão de obra e equipamentos</span></span><span class="go"><svg class="aw" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="rb"><div><p>Quantas pessoas e quantos equipamentos estão na obra em cada data, próprios e terceiros: RDO, Modelo Interno, Modelo VIA, histograma semanal e equipe por setor.</p></div></div>
+    </button>
       </div></div>
     </div>
     <div class="yr" data-a="4" style="--k:1">
@@ -965,6 +974,18 @@ html[data-tema="escuro"]:not(.tema-ok) body{opacity:0;animation:temaMostra 0s 1.
       <a href="#" data-t="pane-saldo" data-x="s-oae"><svg viewBox="0 0 24 24"><path d="M2 16h20M4 16V9h16v7M7 9V6M17 9V6M2 20h20"/></svg>OAEs e contenções<span class="dot"></span></a>
       </div></div>
       <button type="button" class="ngrp" data-g="prod"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Produção mensal<svg class="chv" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></button>
+      <button type="button" class="ngrp" data-g="hist"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="4" width="4" height="16"/></svg>Histogramas<svg class="chv" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></button>
+      <div class="nsub" data-g="hist"><div class="nin">
+      <a href="#" data-t="pane-hist" data-x="b1"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Importar planilhas<span class="dot"></span></a>
+      <a href="#" data-t="pane-hist" data-x="b2"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>RDO dia a dia<span class="dot"></span></a>
+      <a href="#" data-t="pane-hist" data-x="b3"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Modelo Interno<span class="dot"></span></a>
+      <a href="#" data-t="pane-hist" data-x="b4"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3l9 9-9 9"/></svg>Modelo VIA<span class="dot"></span></a>
+      <a href="#" data-t="pane-hist" data-x="b5"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="4" width="4" height="16"/></svg>Histograma semanal<span class="dot"></span></a>
+      <a href="#" data-t="pane-hist" data-x="b6"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M21 20c0-2.5-1.5-4.3-4-4.9"/></svg>Terceiros<span class="dot"></span></a>
+      <a href="#" data-t="pane-hist" data-x="b8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Equipe por setor<span class="dot"></span></a>
+      <a href="#" data-t="pane-hist" data-x="b9"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Equipe ANO 04<span class="dot"></span></a>
+      <a href="#" data-t="pane-hist" data-x="b7"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Conversões e pendências<span class="dot"></span></a>
+      </div></div>
       </div></div>
     </div>
     <div class="ano" data-ano="4">
@@ -993,6 +1014,7 @@ html[data-tema="escuro"]:not(.tema-ok) body{opacity:0;animation:temaMostra 0s 1.
   <div class="pane xpane" id="pane-pedra"><div class="xload"><span></span>Carregando…</div><iframe title="Custo da pedra" data-src="custo-pedra.html?embed=1&v=2026-11-30-1600"></iframe></div>
   <div class="pane xpane" id="pane-saldo"><div class="xload"><span></span>Carregando…</div><iframe title="Saldo da obra" data-src="saldo.html?embed=1&v=2026-11-30-1600"></iframe></div>
   <div class="pane xpane" id="pane-prod"><div class="xload"><span></span>Carregando…</div><iframe title="Produção mensal" data-src="producao.html?embed=1&v=2026-11-30-1600"></iframe></div>
+  <div class="pane xpane" id="pane-hist"><div class="xload"><span></span>Carregando…</div><iframe title="Histogramas" data-src="histogramas.html?embed=1&v=2026-12-10-1900"></iframe></div>
 
   <!-- ===================== PAINEL ===================== -->
   <div class="pane" id="pane-dash">
@@ -1888,10 +1910,10 @@ function setupColl(){
 }
 
 /* abas, filtros */
-const TABTITLE={"pane-pedra":["Custo da pedra","Unidade industrial"],"pane-saldo":["Saldo da obra","Obra 429"],"pane-prod":["Produção mensal","Obra 429"],"pane-dash":["Painel","Planejamento de médio prazo"],"pane-dia":["Situação do dia","O que cobrar hoje"],"pane-resumo":["Resumo do dia","Adicionadas e concluídas no dia"],"pane-acomp":["Acompanhamento","Ações por responsável"],"pane-plan":["Banco de dados","Todas as restrições"],"pane-fin":["Painel financeiro","Acompanhamento de medições"],"pane-fined":["Lançar medições","Acompanhamento de medições"]};
-const GROUPS={mp:["pane-dia","pane-dash","pane-resumo","pane-acomp","pane-plan"],mp4:["pane-dia","pane-dash","pane-resumo","pane-acomp","pane-plan"],med:["pane-fin","pane-fined"],pedra:["pane-pedra"],saldo:["pane-saldo"],prod:["pane-prod"]};
+const TABTITLE={"pane-pedra":["Custo da pedra","Unidade industrial"],"pane-saldo":["Saldo da obra","Obra 429"],"pane-prod":["Produção mensal","Obra 429"],"pane-hist":["Histogramas","Mão de obra e equipamentos"],"pane-dash":["Painel","Planejamento de médio prazo"],"pane-dia":["Situação do dia","O que cobrar hoje"],"pane-resumo":["Resumo do dia","Adicionadas e concluídas no dia"],"pane-acomp":["Acompanhamento","Ações por responsável"],"pane-plan":["Banco de dados","Todas as restrições"],"pane-fin":["Painel financeiro","Acompanhamento de medições"],"pane-fined":["Lançar medições","Acompanhamento de medições"]};
+const GROUPS={mp:["pane-dia","pane-dash","pane-resumo","pane-acomp","pane-plan"],mp4:["pane-dia","pane-dash","pane-resumo","pane-acomp","pane-plan"],med:["pane-fin","pane-fined"],pedra:["pane-pedra"],saldo:["pane-saldo"],prod:["pane-prod"],hist:["pane-hist"]};
 let CURG=null;
-const GLAST={mp:"pane-dia",mp4:"pane-dia",med:"pane-fin",pedra:"pane-pedra",saldo:"pane-saldo",prod:"pane-prod"};
+const GLAST={mp:"pane-dia",mp4:"pane-dia",med:"pane-fin",pedra:"pane-pedra",saldo:"pane-saldo",prod:"pane-prod",hist:"pane-hist"};
 const grpOf=t=>{const g=Object.keys(GROUPS).find(g=>g!=="mp4"&&GROUPS[g].includes(t))||"mp";return g==="mp"&&ANO===4?"mp4":g;};
 const anoOfG=g=>g==="mp4"?4:3;
 function anoOpen(a,only){document.querySelectorAll("#tabs .ano").forEach(el=>{const me=+el.dataset.ano===a;if(me)el.classList.add("open");else if(only)el.classList.remove("open");});}
@@ -1901,7 +1923,7 @@ function setAno(a){a=a===4?4:3;if(a===ANO)return;ANO=a;lsSet("mp_ano",String(a))
   document.body.classList.toggle("ano4",ANO===4);
   rebuildLists();render();if(LIVE_OK())conn(true,`Ligado · Ano ${ANO} · ${ALL.length} restrições`);}
 const LIVE_OK=()=>$("conn")&&$("conn").classList.contains("live");
-const XSEL={pedra:"resumo",saldo:"s-saldos",prod:"s-tab"};
+const XSEL={pedra:"resumo",saldo:"s-saldos",prod:"s-tab",hist:"b1"};
 function xOpen(t){const p=$(t),isx=!!(p&&p.classList.contains("xpane"));document.body.classList.toggle("g-x",isx);
   if(!isx)return;const g=grpOf(t),fr=p.querySelector("iframe");
   document.querySelectorAll("#tabs [data-x]").forEach(x=>x.classList.toggle("on",x.dataset.t===t&&x.dataset.x===XSEL[g]));
@@ -2294,6 +2316,7 @@ function show(k){M.setAttribute("class","map"+(k?" k-"+k:""));prog.style.strokeD
   if(k==="pedra")t=txt("capaPedra");
   if(k==="saldo")t=txt("capaSaldo");
   if(k==="prod")t=txt("capaProd");
+  if(k==="hist")t=txt("capaHist");
   tx.textContent=t;const w=tx.getComputedTextLength()+22;tr.setAttribute("width",w);tx.setAttribute("x",11);
   const p=at(k==="med"?f:.48);tip.setAttribute("transform",`translate(${Math.min(560-w,Math.max(0,p.x-w/2))},${p.y-104})`);}
 document.querySelectorAll("#capa .row").forEach(r=>{r.addEventListener("mouseenter",()=>show(r.dataset.go));r.addEventListener("mouseleave",()=>show(""));});
@@ -2366,7 +2389,7 @@ function capaGo(g,el){const c=$("capa");c.querySelectorAll(".cc").forEach(x=>x.c
   SB=(CONFIG_OK&&window.supabase)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false}}):null;
   setupColl();setupMotion();render();load();
   openTab("pane-dia",true);FIN.init();
-  const hg={"#medicoes":"med","#medio-prazo":"mp","#medio-prazo-ano4":"mp4","#custo-pedra":"pedra","#saldo":"saldo","#producao":"prod"}[location.hash]||"";if(hg){setAno(anoOfG(hg));openTab(GLAST[hg],true);$("capa").classList.add("out");}else capaShow();
+  const hg={"#medicoes":"med","#medio-prazo":"mp","#medio-prazo-ano4":"mp4","#custo-pedra":"pedra","#saldo":"saldo","#producao":"prod","#histogramas":"hist"}[location.hash]||"";if(hg){setAno(anoOfG(hg));openTab(GLAST[hg],true);$("capa").classList.add("out");}else capaShow();
   setInterval(()=>{if(!document.hidden&&!isTyping()&&!EDOPEN)load();},60000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)load();});
   if(SB){try{SB.channel("restr").on("postgres_changes",{event:"*",schema:"public",table:"restricoes"},()=>{clearTimeout(load.t);load.t=setTimeout(load,500);}).subscribe();}catch(e){}}
@@ -2375,7 +2398,7 @@ function capaGo(g,el){const c=$("capa");c.querySelectorAll(".cc").forEach(x=>x.c
 <script>
 /* ===== Custo da pedra e Saldo carregam em segundo plano, com o navegador ocioso ===== */
 (function(){var c=navigator.connection;if(/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||(c&&(c.saveData||/2g/.test(c.effectiveType||''))))return;
-  var ids=['pane-pedra','pane-saldo','pane-prod'],i=0;
+  var ids=['pane-pedra','pane-saldo','pane-prod','pane-hist'],i=0;
   function ocioso(f){(window.requestIdleCallback||function(f){setTimeout(f,400);})(f,{timeout:5000});}
   function prox(){if(i>=ids.length)return;var p=document.getElementById(ids[i++]),fr=p&&p.querySelector('iframe');
     if(!fr||fr.getAttribute('src')){prox();return;}
@@ -2401,7 +2424,7 @@ window.siteVerExtra=function(ar){var velho=false;
 </script>
 <script>
 /* ===== aviso de atualização do site (versao.json) ===== */
-(function(){var FILE="index.html",MYV="2026-12-10-1500";
+(function(){var FILE="index.html",MYV="2026-12-10-1900";
   if(/[?&]embed=1/.test(location.search))return; /* aberto dentro do index: quem avisa é o index */
   window.SITE_VER={file:FILE,v:MYV,pub:null};var bar=null;
   function mostra(){if(bar)return;bar=document.createElement('div');bar.id='updBar';bar.setAttribute('role','status');
@@ -2409,7 +2432,7 @@ window.siteVerExtra=function(ar){var velho=false;
     document.body.appendChild(bar);requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('on');});});
     bar.querySelector('button').onclick=atualiza;}
   function atualiza(){if(bar)bar.classList.add('busy');
-    var fs=['index.html','custo-pedra.html','saldo.html','producao.html','versao.json'].map(function(f){return fetch(f,{cache:'reload'}).catch(function(){});});
+    var fs=['index.html','custo-pedra.html','saldo.html','producao.html','histogramas.html','versao.json'].map(function(f){return fetch(f,{cache:'reload'}).catch(function(){});});
     var fim=function(){var u=new URL(location.href);u.searchParams.set('v',Date.now().toString(36));location.replace(u.toString());};
     Promise.all(fs).then(fim,fim);setTimeout(fim,8000);}
   function checa(){fetch('versao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
