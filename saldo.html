@@ -621,7 +621,7 @@ Object.defineProperty(window,'__OAE_ROWS',{configurable:true,get:function(){try{
     <a class="ngrp" href="index.html#producao"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Produção mensal<svg class="chv" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></a>
   </div>
   <div class="navlbl">Retigráfico</div>
-  <div class="legside"><div><i style="background:var(--x1)"></i>Em execução</div><div><i style="background:var(--x2)"></i>Concluído</div><div><i style="background:var(--x3)"></i>Concluído - rebaixo</div><div><i style="background:repeating-linear-gradient(45deg,#fff 0 2px,#4472C4 2px 3px);border:1px solid #4472C4"></i>Previsto - rebaixo</div><div><i style="background:#EEF1F5;border:1px solid #D5DCE8"></i>A executar</div></div>
+  <div class="legside"><div><i style="background:var(--x1)"></i>Em execução</div><div><i style="background:var(--x2)"></i>Concluído</div><div><i style="background:repeating-linear-gradient(45deg,#fff 0 2px,#4472C4 2px 3px);border:1px solid #4472C4"></i>Previsto - rebaixo</div><div><i style="background:#EEF1F5;border:1px solid #D5DCE8"></i>A executar</div></div>
   <div class="sidefoot">Obra 429 · Duplicação BR-277<br>km 248+700 ao 266+100<br>Base: Resumo_qtdes de 23/11/2026<br>OAEs: Avanço OAEs e Contenções</div>
 </aside>
 <main>
@@ -638,7 +638,7 @@ Object.defineProperty(window,'__OAE_ROWS',{configurable:true,get:function(){try{
 
     <div class="box rv sec brk" id="s-long"><button class="boxh"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 10h18M3 13h18M3 17h18"/></svg></div><div><div class="tt">Corte longitudinal · a obra inteira numa faixa</div><div class="kk">Camadas do pavimento estaca por estaca · terraplenagem por km · dispositivos</div></div><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
       <div class="cwrap"><div class="cinner"><div class="boxb"><div id="vLong"></div>
-        <div class="lg"><span><i style="background:var(--x1)"></i>Em execução</span><span><i style="background:var(--x2)"></i>Concluído</span><span><i style="background:var(--x3)"></i>Concluído - rebaixo</span><span><i style="background:repeating-linear-gradient(45deg,#fff 0 2px,#4472C4 2px 3px);border:1px solid #4472C4"></i>Previsto - rebaixo</span><span><i style="background:#EEF1F5"></i>A executar</span><span><i style="background:var(--ct)"></i>Corte</span><span><i style="background:var(--at)"></i>Aterro</span><span style="color:var(--muted);font-weight:500">O % de cada faixa está à direita. Passe o mouse para ver os volumes.</span></div></div></div></div></div>
+        <div class="lg"><span><i style="background:var(--x1)"></i>Em execução</span><span><i style="background:var(--x2)"></i>Concluído</span><span><i style="background:repeating-linear-gradient(45deg,#fff 0 2px,#4472C4 2px 3px);border:1px solid #4472C4"></i>Previsto - rebaixo</span><span><i style="background:#EEF1F5"></i>A executar</span><span><i style="background:var(--ct)"></i>Corte</span><span><i style="background:var(--at)"></i>Aterro</span><span style="color:var(--muted);font-weight:500">O % de cada faixa está à direita. Passe o mouse para ver os volumes.</span></div></div></div></div></div>
 
     <div class="box rv sec flow brk" id="s-terra"><button class="boxh"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 19h20"/><path d="M3 19l5-8 4 5 3-4 6 7"/></svg></div><div><div class="tt">Retigráfico de terraplenagem</div><div class="kk">Pista esquerda e direita · dispositivos · m³</div></div><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
       <div class="cwrap"><div class="cinner"><div class="boxb">
@@ -782,7 +782,7 @@ function renderLong(){
   const rowY={};ord.forEach(nm=>{const L=lyT(nm),hh=esp[nm];rowY[nm]=[y,y+hh];
     s+=`<g data-l='${JSON.stringify({l:nm,p:L.prev,e:L.exec,m:L.m})}'><text x="${l-10}" y="${y+hh/2+4}" text-anchor="end" style="font-size:11.5px;font-weight:700;fill:var(--navy)">${nm==='Pavimento Rígido'?'Pav. rígido':nm}</text>`;
     s+=`<rect x="${l}" y="${y}" width="${iw}" height="${hh}" fill="#EEF1F5"/>`;
-    let i=0;while(i<n){const v=L.st[i];if(!v){i++;continue;}let j=i;while(j<n&&L.st[j]===v)j++;s+=`<rect x="${pos(i)}" y="${y}" width="${(j-i)*sw+.3}" height="${hh}" fill="${v===4?'url(#h4)':v===3?'var(--x3)':v===2?'var(--x2)':v===1?'var(--x1)':'#EEF1F5'}"/>`;i=j;}
+    let i=0;while(i<n){const v=L.st[i];if(!v){i++;continue;}let j=i;while(j<n&&L.st[j]===v)j++;s+=`<rect x="${pos(i)}" y="${y}" width="${(j-i)*sw+.3}" height="${hh}" fill="${v===4?'url(#h4)':v===3||v===2?'var(--x2)':v===1?'var(--x1)':'#EEF1F5'}"/>`;i=j;}
     s+=`<text x="${w-4}" y="${y+hh/2+4}" text-anchor="end" class="mono" style="font-size:10px;font-weight:700;fill:var(--navy)">${nf(pc(L.exec,L.prev))}%</text></g>`;
     y+=hh+2;});
   y+=8;const th=34,yC=y,yA=y+th+4;
@@ -833,7 +833,7 @@ function rtSvg(title,idx,ST,L,lab,fine){
   const step=fine?(n>60?5:1):(cw<19?2:1);
   idx.forEach((i,j)=>{if(j%step)return;const x=lw+j*cw+cw/2;s+=`<text x="${x}" y="${top-6}" text-anchor="middle" class="mono" style="font-size:${fine?7:8}px;fill:var(--muted)" ${fine?`transform="rotate(-90 ${x} ${top-6})" text-anchor="start"`:''}>${esc(lab.e(ST[i]))}</text>`;});
   L.forEach((ly,li)=>{const y=top+li*(rh+gap);s+=`<text x="${lw-10}" y="${y+rh/2+4}" text-anchor="end" style="font-size:11.5px;font-weight:700;fill:var(--navy)">${esc(ly.nome==='Pavimento Rígido'?'Pav. rígido':ly.nome)}</text>`;
-    idx.forEach((i,j)=>{const v=ly.st[i],x=lw+j*cw;s+=`<rect class="c" x="${x+.6}" y="${y}" width="${Math.max(cw-1.2,.8)}" height="${rh}" rx="${cw>8?3:1}" fill="${v===4?'url(#h4)':v===3?'var(--x3)':v===2?'var(--x2)':v===1?'var(--x1)':'#EEF1F5'}" ${v?`data-rt="${lab.id}|${li}|${i}"`:''}/>`;});});
+    idx.forEach((i,j)=>{const v=ly.st[i],x=lw+j*cw;s+=`<rect class="c" x="${x+.6}" y="${y}" width="${Math.max(cw-1.2,.8)}" height="${rh}" rx="${cw>8?3:1}" fill="${v===4?'url(#h4)':v===3||v===2?'var(--x2)':v===1?'var(--x1)':'#EEF1F5'}" ${v?`data-rt="${lab.id}|${li}|${i}"`:''}/>`;});});
   return s+'</svg></div>';}
 const LABT={id:'T',g:s=>'km '+s.k,e:s=>s.e===1000?'1000':String(s.e).padStart(3,'0'),full:s=>s.k+'+'+String(s.e%1000).padStart(3,'0')};
 const LABD={id:'D',g:s=>s.k,e:s=>String(s.e),full:s=>s.k+' · est. '+s.e};
@@ -971,7 +971,7 @@ document.addEventListener('mousemove',e=>{
   if(lg){const x=JSON.parse(lg.dataset.l);showTip(`<b>${esc(x.l)} · tronco</b>`+ln('Previsto',nf(x.p)+' m³')+ln('Executado',nf(x.e)+' m³','p')+ln('Saldo',nf(x.p-x.e)+' m³','t')+ln('Metros concluídos',nf(x.m)+' m'),lg,e);return;}
   const rt=e.target.closest('[data-rt]');
   if(rt){const [id,li,i]=rt.dataset.rt.split('|');const L=(id==='T'?LT:LD)[+li],S=(id==='T'?D.tr:D.dp)[+i],lab=id==='T'?LABT:LABD,v=L.st[+i];
-    showTip(`<b>${esc(L.nome)}</b><br><span class="m">${esc(lab.full(S))}</span>`+ln('Situação',v===4?'Previsto - rebaixo':v===3?'Concluído - rebaixo':v===2?'Concluído':'Em execução'),rt,e);return;}
+    showTip(`<b>${esc(L.nome)}</b><br><span class="m">${esc(lab.full(S))}</span>`+ln('Situação',v===4?'Previsto - rebaixo':v===3||v===2?'Concluído':'Em execução'),rt,e);return;}
   const ldt=e.target.closest('[data-ldt]');
   if(ldt){const x=JSON.parse(ldt.dataset.ldt);showTip(`<b>Pista direita · km ${x.k}</b>`+ln('Saldo na LD',nf(x.s,1)+' m','t')+ln('Saldo do km',nf(x.t,1)+' m')+ln('Previsto na LD',nf(x.p,1)+' m')+ln('Lançado na LD',nf(x.e,1)+' m','p'),ldt,e);return;}
   const tb=e.target.closest('[data-tb]');
@@ -1016,7 +1016,7 @@ const LONGX=r=>r[0];
 function runs(pred,gap=3,min=5){const n=D.tr.length,out=[];let a=-1,last=-1;
   for(let i=0;i<n;i++){if(pred(i)){if(a<0)a=i;last=i;}else if(a>=0&&i-last>gap){if(last-a+1>=min)out.push([a,last+1]);a=-1;}}
   if(a>=0&&last-a+1>=min)out.push([a,last+1]);return out;}
-const stv=(nm,i)=>{const v=lyT(nm).st[i]||0;return v===1||v===2?v:0;};
+const stv=(nm,i)=>{const v=lyT(nm).st[i]||0;return v===1||v===2?v:(v===3?2:0);};
 function gapIn(km){const idx=D.tr.map((s,i)=>i).filter(i=>D.tr[i].k===km&&!stv('CFT 01',i));let best=null,a=null,p=null;
   idx.forEach(i=>{if(a===null||i!==p+1){if(a!==null&&(!best||p-a>best[1]-best[0]))best=[a,p];a=i;}p=i;});if(a!==null&&(!best||p-a>best[1]-best[0]))best=[a,p];return best?[best[0],best[1]+1]:null;}
 function steps(){
@@ -1755,7 +1755,7 @@ window.saldoExportarOAE=function(btn){var N=window.NUVEM_SALDO,txt=btn&&btn.inne
 </script>
 <script>
 /* ===== aviso de atualização do site (versao.json) ===== */
-(function(){var FILE="saldo.html",MYV="2026-12-10-1500";
+(function(){var FILE="saldo.html",MYV="2026-12-10-1700";
   if(/[?&]embed=1/.test(location.search))return; /* aberto dentro do index: quem avisa é o index */
   window.SITE_VER={file:FILE,v:MYV,pub:null};var bar=null;
   function mostra(){if(bar)return;bar=document.createElement('div');bar.id='updBar';bar.setAttribute('role','status');
