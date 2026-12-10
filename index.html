@@ -123,6 +123,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid #B9C6E6;border-color:#
 .tb tr.canc td.ac{color:#98A2B3}
 .edx{font-family:inherit;font-size:10.5px;font-weight:700;color:var(--andamento);background:#EEF2F9;border:1px solid #D7DEEA;border-radius:6px;padding:1px 7px;cursor:pointer;vertical-align:1px;white-space:nowrap}
 .edx:hover{background:#E1E8F4}
+.edx.cnx{color:#B5304A;background:#FBEEF1;border-color:#F1CDD5}.edx.cnx:hover{background:#F6DDE3}
+.cmot{font-size:11px;color:#98A2B3;margin-top:3px}
+.dcan{border:0;background:none;font:inherit;font-size:11.5px;font-weight:600;color:#B5304A;cursor:pointer;padding:0 2px;margin-top:5px;display:block;opacity:0;transition:opacity .3s}
+.diarow:hover .dcan,.dcan:focus{opacity:.85}
+@media(hover:none){.dcan{opacity:.85}}
 .acb{appearance:none;-webkit-appearance:none;width:21px;height:21px;border:2px solid #98A2B3;border-radius:5px;cursor:pointer;display:inline-grid;place-content:center;background:#fff}
 .acb:checked{background:var(--prazo);border-color:var(--prazo)} .acb:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .ptag{display:inline-block;font-size:10.5px;font-weight:700;color:#5A6B8C;background:#EEF2F9;border-radius:6px;padding:1px 7px;vertical-align:1px}
@@ -1202,7 +1207,7 @@ function weekRange(a,b){const out=[];let k=weekKey(a),end=weekKey(b);let m=weekM
 
 /* estado */
 function lsGet0(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
-let RD_OPEN=new Set(),ANO=3,ALLR=[],HAS_ANO=true,CAPA_ANO=(lsGet0("mp_ano")==="4"?4:3),SB=null,ALL=[],RESP=[],PAC=[],SETOR=[],CAT=[],LIVE=false,PENDING=false,EDOPEN=false,COLLAPSED=new Set(),GKEYS=[],MODAL_CANCEL=null,PSTAT=new Set(),PRESP=new Set(),PPAC=new Set(),PDATE="",COLLSET=null,AFILT=new Set(),ADATE="",KPIANIM=false,REVIO=null,ACOMP_ANIM=false,DIA_H=7,DIA_ANIM=true,PLAN_INIT=false,RES_D="";
+let HAS_MOT=true,RD_OPEN=new Set(),ANO=3,ALLR=[],HAS_ANO=true,CAPA_ANO=(lsGet0("mp_ano")==="4"?4:3),SB=null,ALL=[],RESP=[],PAC=[],SETOR=[],CAT=[],LIVE=false,PENDING=false,EDOPEN=false,COLLAPSED=new Set(),GKEYS=[],MODAL_CANCEL=null,PSTAT=new Set(),PRESP=new Set(),PPAC=new Set(),PDATE="",COLLSET=null,AFILT=new Set(),ADATE="",KPIANIM=false,REVIO=null,ACOMP_ANIM=false,DIA_H=7,DIA_ANIM=true,PLAN_INIT=false,RES_D="";
 const ABKT=[["vencida","vencida","#B5304A"],["hoje","vence hoje","#E0A500"],["prox7","próximos 7 dias","#2B57A8"],["mais7","mais de 7 dias","#68717D"],["semdata","sem data","#D97B0A"],["concluida","concluída","#1F8F7A"]];
 function bkt(x){if(x.status==="removida")return "concluida";if(x.status==="cancelada")return "cancel";if(!x.data_limite)return "semdata";const n=diff(TODAY,x.data_limite);if(n<0)return "vencida";if(n===0)return "hoje";if(n<=7)return "prox7";return "mais7";}
 const STATOPT=[["andamento","Em andamento"],["atrasada","Atrasadas"],["semdata","Sem data"],["prazo","Concluída no prazo"],["atraso","Concluída com atraso"],["cancelada","Canceladas"]];
@@ -1425,18 +1430,20 @@ function dtCell(x,campo,val,aberta){
 function cell(x){const k=sit(x),aberta=x.status==="aberta";
   return `<td class="ck"><input type="checkbox" class="cb" data-id="${esc(x.id)}" ${x.status==="removida"?"checked":""} ${x.status==="cancelada"?"disabled":""} aria-label="Marcar restrição ${x.n} como removida"></td>`+
     `<td class="n">${x.n}</td>`+
-    `<td class="ac">${esc(x.acao)}${x.pacote||x.local?`<div style="font-size:11px;color:#98A2B3">${esc(x.pacote||"")}${x.pacote&&x.local?" · ":""}${esc(x.local||"")}</div>`:""}${aberta?` <button class="edx" data-id="${esc(x.id)}" type="button">editar</button>`:""}</td>`+
+    `<td class="ac">${esc(x.acao)}${x.pacote||x.local?`<div style="font-size:11px;color:#98A2B3">${esc(x.pacote||"")}${x.pacote&&x.local?" · ":""}${esc(x.local||"")}</div>`:""}${aberta?` <button class="edx" data-id="${esc(x.id)}" type="button">editar</button> <button class="edx cnx" data-id="${esc(x.id)}" type="button">cancelar</button>`:""}${x.status==="cancelada"?` <button class="edx rab" data-id="${esc(x.id)}" type="button">reabrir</button>${x.motivo_cancelamento?`<div class="cmot">Motivo: ${esc(x.motivo_cancelamento)}</div>`:""}`:""}</td>`+
     `<td>${esc(capN(x.responsavel))}</td>`+
     `<td class="dt">${dtCell(x,"ident",x.data_identificacao,aberta)}</td>`+
     `<td class="dt">${dtCell(x,"prazo",x.data_limite,aberta)}</td>`+
-    `<td class="dt">${x.status==="removida"?`<button class="edl" data-ed="remocao" data-id="${esc(x.id)}">${x.data_remocao?fd(x.data_remocao):"definir"}</button>`+(x.removido_por?`<div style="font-size:10.5px;color:#98A2B3">${esc(capN(x.removido_por))}</div>`:""):'<span style="color:#C5CCD8">—</span>'}</td>`+
+    `<td class="dt">${x.status==="removida"?`<button class="edl" data-ed="remocao" data-id="${esc(x.id)}">${x.data_remocao?fd(x.data_remocao):"definir"}</button>`+(x.removido_por?`<div style="font-size:10.5px;color:#98A2B3">${esc(capN(x.removido_por))}</div>`:""):x.status==="cancelada"?`<span style="color:#98A2B3">${x.data_remocao?fd(x.data_remocao):"cancelada"}</span>`+(x.removido_por?`<div style="font-size:10.5px;color:#98A2B3">${esc(capN(x.removido_por))}</div>`:""):'<span style="color:#C5CCD8">—</span>'}</td>`+
     `<td>${sitPill(k)}</td>`;
 }
 function wirePlan(){
   $("tPlan").querySelectorAll(".grp").forEach(tr=>tr.onclick=()=>{const key=GKEYS[+tr.dataset.g];if(key==null)return;if(COLLAPSED.has(key))COLLAPSED.delete(key);else COLLAPSED.add(key);renderPlan();});
   $("tPlan").querySelectorAll(".cb").forEach(c=>c.onchange=()=>toggleRem(c.dataset.id,c.checked,c));
   $("tPlan").querySelectorAll(".edl").forEach(b=>b.onclick=()=>editData(b.dataset.id,b.dataset.ed));
-  $("tPlan").querySelectorAll(".edx").forEach(b=>b.onclick=()=>editRow(b.dataset.id));
+  $("tPlan").querySelectorAll(".edx:not(.cnx):not(.rab)").forEach(b=>b.onclick=()=>editRow(b.dataset.id));
+  $("tPlan").querySelectorAll(".cnx").forEach(b=>b.onclick=()=>cancelRow(b.dataset.id));
+  $("tPlan").querySelectorAll(".rab").forEach(b=>b.onclick=()=>reopenRow(b.dataset.id));
 }
 function grpHeader(gi,key,g,col){
   const ab=g.filter(x=>{const s=sit(x);return s==="andamento"||s==="semdata";}).length;
@@ -1636,6 +1643,27 @@ async function toggleRem(id,on,el,by){const x=ALL.find(y=>y.id===id);if(!x)retur
   $("mCanc").onclick=closeModal;
   $("mOk").onclick=async()=>{const v=$("mData").value||TODAY;MODAL_CANCEL=null;$("modal").classList.remove("on");EDOPEN=false;await patch(id,{status:"removida",data_remocao:v,removido_por:autor},()=>{el.checked=false;});schedule();};
 }
+/* cancelar uma restrição (fica no banco como "cancelada", com quem cancelou, a data e o motivo) */
+function cancelRow(id){const x=ALL.find(y=>y.id===id);if(!x)return;
+  if(!requireAuth())return;
+  const autor=who();
+  if(!autor){msg('Escolha o seu nome em "Quem está preenchendo", no topo da página, antes de cancelar uma restrição.',false);$("quem").focus();return;}
+  EDOPEN=true;MODAL_CANCEL=null;
+  $("modalIn").innerHTML=`<h3>Cancelar restrição ${x.n}</h3><div class="fld"><label>Ação</label><div style="font-size:13px;color:#33415C;margin-bottom:10px">${esc(x.acao)}</div></div><div class="fld"><label for="mMot">Motivo do cancelamento</label><textarea id="mMot" rows="3" style="width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid #D7DEEA;border-radius:8px;box-sizing:border-box" placeholder="Por que esta restrição não precisa mais ser resolvida?"></textarea></div><div class="fld" style="margin-top:10px"><label for="mData">Data do cancelamento</label><input type="date" id="mData" value="${TODAY}" style="width:100%"></div><div style="font-size:12.5px;color:#68717D;margin-top:10px">Registrado por <b>${esc(capN(autor))}</b>. O grupo do WhatsApp recebe o aviso.</div><div style="margin-top:14px;display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" id="mCanc" type="button">Voltar</button><button class="btn" id="mOk" type="button" style="background:#B5304A;border-color:#B5304A">Cancelar restrição</button></div>`;
+  $("modal").classList.add("on");setTimeout(()=>$("mMot").focus(),50);
+  $("mCanc").onclick=closeModal;
+  $("mOk").onclick=async()=>{const mot=$("mMot").value.trim();if(!mot){$("mMot").style.borderColor="#B5304A";$("mMot").focus();return;}
+    const v=$("mData").value||TODAY,upd={status:"cancelada",data_remocao:v,removido_por:autor};
+    if(HAS_MOT)upd.motivo_cancelamento=mot;else upd.obs=((x.obs?x.obs+"\n":"")+"Cancelada: "+mot);
+    $("modal").classList.remove("on");EDOPEN=false;await patch(id,upd);schedule();};
+}
+function reopenRow(id){const x=ALL.find(y=>y.id===id);if(!x)return;
+  if(!requireAuth())return;
+  EDOPEN=true;MODAL_CANCEL=null;
+  $("modalIn").innerHTML=`<h3>Reabrir restrição ${x.n}</h3><div style="font-size:13px;color:#33415C;margin-bottom:12px">${esc(x.acao)}</div><div style="font-size:12.5px;color:#68717D">Ela volta para "em aberto", com o mesmo prazo de antes.</div><div style="margin-top:14px;display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" id="mCanc" type="button">Voltar</button><button class="btn" id="mOk" type="button">Reabrir</button></div>`;
+  $("modal").classList.add("on");$("mCanc").onclick=closeModal;
+  $("mOk").onclick=async()=>{const upd={status:"aberta",data_remocao:null,removido_por:null};if(HAS_MOT)upd.motivo_cancelamento=null;$("modal").classList.remove("on");EDOPEN=false;await patch(id,upd);schedule();};
+}
 async function saveObs(id,val,el){const x=ALL.find(y=>y.id===id);if(!x||!SB)return;if((x.obs||"")===val)return;
   if(!requireAuth()){renderAcomp();return;}
   x.obs=val;try{const {error}=await SB.from("restricoes").update({obs:val,atualizado_em:new Date().toISOString()}).eq("id",id);if(error)throw error;if(el){el.style.borderColor="#1F8F7A";setTimeout(()=>{if(el)el.style.borderColor="";},900);}}
@@ -1766,11 +1794,12 @@ function renderDia(){
   body.innerHTML=order.map(k=>{
     const g=groups.get(k).slice().sort((a,b)=>rank(a)-rank(b)||(a.data_limite||"9999").localeCompare(b.data_limite||"9999")||a.n-b.n);
     const v=gv(k),h=gh(k);
-    const rows=g.map(x=>`<div class="diarow"><span><input type="checkbox" class="acb" data-id="${esc(x.id)}" aria-label="Resolver ${x.n}"></span><span class="n">${x.n}</span><span class="ac">${esc(x.acao)}${x.pacote?`<span class="pac">${esc(x.pacote)}</span>`:""}${x.obs?`<span class="dobs" data-id="${esc(x.id)}"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="tx">${esc(x.obs)}</span><button type="button" class="dobe" data-id="${esc(x.id)}">editar</button></span>`:`<button type="button" class="dobe add" data-id="${esc(x.id)}">+ observação</button>`}</span><span class="dl">${x.data_limite?fd(x.data_limite):"—"}</span>${pz(x)}</div>`).join("");
+    const rows=g.map(x=>`<div class="diarow"><span><input type="checkbox" class="acb" data-id="${esc(x.id)}" aria-label="Resolver ${x.n}"></span><span class="n">${x.n}</span><span class="ac">${esc(x.acao)}${x.pacote?`<span class="pac">${esc(x.pacote)}</span>`:""}${x.obs?`<span class="dobs" data-id="${esc(x.id)}"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="tx">${esc(x.obs)}</span><button type="button" class="dobe" data-id="${esc(x.id)}">editar</button></span>`:`<button type="button" class="dobe add" data-id="${esc(x.id)}">+ observação</button>`}<button type="button" class="dcan" data-id="${esc(x.id)}">cancelar restrição</button></span><span class="dl">${x.data_limite?fd(x.data_limite):"—"}</span>${pz(x)}</div>`).join("");
     return `<div class="diagrp reveal in" data-r="${esc(k)}"><div class="diagrp-h"><span class="nm">${k==="—"?"Sem responsável":esc(capN(k))}</span><span class="cts">${v?`<span><b style="color:#B5304A">${v}</b> atrasada${v>1?"s":""}</span>`:""}${h?`<span><b style="color:#9A6B00">${h}</b> hoje</span>`:""}<span><b>${g.length}</b> a cobrar</span></span></div>${rows}</div>`;
   }).join("");
   body.querySelectorAll(".acb").forEach(c=>c.onchange=()=>toggleRem(c.dataset.id,c.checked,c));
   body.querySelectorAll(".dobe").forEach(bt=>bt.onclick=()=>diaObsEdit(bt));
+  body.querySelectorAll(".dcan").forEach(bt=>bt.onclick=()=>cancelRow(bt.dataset.id));
 }
 function diaObsEdit(bt){const id=bt.dataset.id,x=ALL.find(y=>y.id===id);if(!x)return;
   const host=bt.closest(".ac"),old=host.querySelector(".dobs,.dobe.add");
@@ -1916,7 +1945,8 @@ $("notes").innerHTML=`<b>Como funciona:</b> as restrições ficam num banco onli
 
 /* ===================== SUPABASE ===================== */
 function conn(ok,txt){$("conn").className="conn"+(ok?" live":"");$("connT").textContent=txt;}
-function ingest(rows){HAS_ANO=!rows.length||rows.some(r=>Object.prototype.hasOwnProperty.call(r,"ano"));ALLR=rows.map(r=>({ano:(r.ano==null?3:+r.ano),_u:r.atualizado_em||r.criado_em||r.created_at||"",id:r.id,n:r.n||0,data_identificacao:r.data_identificacao||"",pacote:r.pacote||"",acao:r.acao||"",setor:r.setor||"",responsavel:(r.responsavel||"").toUpperCase(),categoria:r.categoria||"",data_limite:r.data_limite||"",data_remocao:r.data_remocao||"",removido_por:r.removido_por||"",criado_por:r.criado_por||"",status:r.status||"aberta",local:r.local||"",obs:r.obs||""}));
+function ingest(rows){HAS_ANO=!rows.length||rows.some(r=>Object.prototype.hasOwnProperty.call(r,"ano"));ALLR=rows.map(r=>({ano:(r.ano==null?3:+r.ano),_u:r.atualizado_em||r.criado_em||r.created_at||"",id:r.id,n:r.n||0,data_identificacao:r.data_identificacao||"",pacote:r.pacote||"",acao:r.acao||"",setor:r.setor||"",responsavel:(r.responsavel||"").toUpperCase(),categoria:r.categoria||"",data_limite:r.data_limite||"",data_remocao:r.data_remocao||"",removido_por:r.removido_por||"",criado_por:r.criado_por||"",status:r.status||"aberta",local:r.local||"",obs:r.obs||"",motivo_cancelamento:r.motivo_cancelamento||""}));
+  HAS_MOT=!rows.length||rows.some(r=>Object.prototype.hasOwnProperty.call(r,"motivo_cancelamento"));
   ALL=ALLR.filter(x=>x.ano===ANO);
   rebuildLists();conn(true,`Ligado · Ano ${ANO} · ${ALL.length} restrições · ${new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`);schedule();}
 let LOADING=false;
@@ -2371,7 +2401,7 @@ window.siteVerExtra=function(ar){var velho=false;
 </script>
 <script>
 /* ===== aviso de atualização do site (versao.json) ===== */
-(function(){var FILE="index.html",MYV="2026-12-04-0840";
+(function(){var FILE="index.html",MYV="2026-12-10-1500";
   if(/[?&]embed=1/.test(location.search))return; /* aberto dentro do index: quem avisa é o index */
   window.SITE_VER={file:FILE,v:MYV,pub:null};var bar=null;
   function mostra(){if(bar)return;bar=document.createElement('div');bar.id='updBar';bar.setAttribute('role','status');
