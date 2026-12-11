@@ -622,6 +622,19 @@ body.g-x .topbar,body.g-x .sidewho,body.g-x #notes{display:none}
 .updc:before{content:"";width:8px;height:8px;border-radius:50%;background:#2E9E6B;box-shadow:0 0 0 3px rgba(46,158,107,.18)}
 .updc:empty{display:none}
 @media print{.updc{border:0;padding:0}.updc:before{display:none}}
+
+/* subgrupos dentro de um grupo do menu (Histogramas > Histogramas / Relatórios) */
+.nsg{display:flex;flex-direction:column}
+.nsgh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;cursor:pointer;font:700 12.5px Calibri,Carlito,Arial,sans-serif;color:var(--grey,#5B6B8C);padding:9px 10px;border-radius:9px;text-align:left;opacity:0;transform:translateX(-8px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+.nsub.open .nsgh{opacity:1;transform:none;transition-delay:.3s,.3s,0s,0s}
+.nsgh:hover{background:rgba(0,28,84,.05);color:var(--navy,#001C54)}
+.nsgh .chv{width:11px;height:11px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.nsg.open>.nsgh .chv{transform:rotate(90deg)}
+.nsg.has>.nsgh{color:var(--navy,#001C54)}
+.nsgb{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .9s cubic-bezier(.3,.7,.3,1),opacity .7s ease}
+.nsg.open>.nsgb{grid-template-rows:1fr;opacity:1}
+.nsgi{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:1px;margin-left:12px;padding-left:6px;border-left:2px solid var(--grid,#E1E6EE)}
+@media (prefers-reduced-motion:reduce){.nsgh,.nsgb{transition:none!important}.nsgh{opacity:1;transform:none}}
 </style>
 <style>
 .topbar .conn{display:none!important}
@@ -976,15 +989,9 @@ html[data-tema="escuro"]:not(.tema-ok) body{opacity:0;animation:temaMostra 0s 1.
       <button type="button" class="ngrp" data-g="prod"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Produção mensal<svg class="chv" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></button>
       <button type="button" class="ngrp" data-g="hist"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="4" width="4" height="16"/></svg>Histogramas<svg class="chv" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></button>
       <div class="nsub" data-g="hist"><div class="nin">
-      <a href="#" data-t="pane-hist" data-x="b1"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Importar planilhas<span class="dot"></span></a>
-      <a href="#" data-t="pane-hist" data-x="b2"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>RDO dia a dia<span class="dot"></span></a>
-      <a href="#" data-t="pane-hist" data-x="b3"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Modelo Interno<span class="dot"></span></a>
-      <a href="#" data-t="pane-hist" data-x="b4"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3l9 9-9 9"/></svg>Modelo VIA<span class="dot"></span></a>
-      <a href="#" data-t="pane-hist" data-x="b5"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="4" width="4" height="16"/></svg>Histograma semanal<span class="dot"></span></a>
-      <a href="#" data-t="pane-hist" data-x="b6"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M21 20c0-2.5-1.5-4.3-4-4.9"/></svg>Terceiros<span class="dot"></span></a>
-      <a href="#" data-t="pane-hist" data-x="b8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Equipe por setor<span class="dot"></span></a>
-      <a href="#" data-t="pane-hist" data-x="b9"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Equipe ANO 04<span class="dot"></span></a>
-      <a href="#" data-t="pane-hist" data-x="b7"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Conversões e pendências<span class="dot"></span></a>
+      <a href="#" data-t="pane-hist" data-x="res"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h10M7 16h6"/></svg>Resumo<span class="dot"></span></a>
+      <div class="nsg" data-sg="hh"><button type="button" class="nsgh">Histogramas<svg class="chv" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></button><div class="nsgb"><div class="nsgi"><a href="#" data-t="pane-hist" data-x="b5"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="4" width="4" height="16"/></svg>Semanal<span class="dot"></span></a></div></div></div>
+      <div class="nsg" data-sg="hr"><button type="button" class="nsgh">Relatórios<svg class="chv" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></button><div class="nsgb"><div class="nsgi"><a href="#" data-t="pane-hist" data-x="b2"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>RDO dia a dia<span class="dot"></span></a><a href="#" data-t="pane-hist" data-x="b3"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Modelo Interno<span class="dot"></span></a><a href="#" data-t="pane-hist" data-x="b4"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3l9 9-9 9"/></svg>Modelo VIA<span class="dot"></span></a><a href="#" data-t="pane-hist" data-x="b6"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M21 20c0-2.5-1.5-4.3-4-4.9"/></svg>Terceiros<span class="dot"></span></a><a href="#" data-t="pane-hist" data-x="b8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Planilha de Efetivo<span class="dot"></span></a><a href="#" data-t="pane-hist" data-x="b9"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Equipe ANO 04<span class="dot"></span></a><a href="#" data-t="pane-hist" data-x="b7"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Conversões e pendências<span class="dot"></span></a></div></div></div>
       </div></div>
       </div></div>
     </div>
@@ -1014,7 +1021,7 @@ html[data-tema="escuro"]:not(.tema-ok) body{opacity:0;animation:temaMostra 0s 1.
   <div class="pane xpane" id="pane-pedra"><div class="xload"><span></span>Carregando…</div><iframe title="Custo da pedra" data-src="custo-pedra.html?embed=1&v=2026-11-30-1600"></iframe></div>
   <div class="pane xpane" id="pane-saldo"><div class="xload"><span></span>Carregando…</div><iframe title="Saldo da obra" data-src="saldo.html?embed=1&v=2026-11-30-1600"></iframe></div>
   <div class="pane xpane" id="pane-prod"><div class="xload"><span></span>Carregando…</div><iframe title="Produção mensal" data-src="producao.html?embed=1&v=2026-11-30-1600"></iframe></div>
-  <div class="pane xpane" id="pane-hist"><div class="xload"><span></span>Carregando…</div><iframe title="Histogramas" data-src="histogramas.html?embed=1&v=2026-12-10-1900"></iframe></div>
+  <div class="pane xpane" id="pane-hist"><div class="xload"><span></span>Carregando…</div><iframe title="Histogramas" data-src="histogramas.html?embed=1&v=2026-12-10-2000"></iframe></div>
 
   <!-- ===================== PAINEL ===================== -->
   <div class="pane" id="pane-dash">
@@ -1923,7 +1930,7 @@ function setAno(a){a=a===4?4:3;if(a===ANO)return;ANO=a;lsSet("mp_ano",String(a))
   document.body.classList.toggle("ano4",ANO===4);
   rebuildLists();render();if(LIVE_OK())conn(true,`Ligado · Ano ${ANO} · ${ALL.length} restrições`);}
 const LIVE_OK=()=>$("conn")&&$("conn").classList.contains("live");
-const XSEL={pedra:"resumo",saldo:"s-saldos",prod:"s-tab",hist:"b1"};
+const XSEL={pedra:"resumo",saldo:"s-saldos",prod:"s-tab",hist:"res"};
 function xOpen(t){const p=$(t),isx=!!(p&&p.classList.contains("xpane"));document.body.classList.toggle("g-x",isx);
   if(!isx)return;const g=grpOf(t),fr=p.querySelector("iframe");
   document.querySelectorAll("#tabs [data-x]").forEach(x=>x.classList.toggle("on",x.dataset.t===t&&x.dataset.x===XSEL[g]));
@@ -2424,7 +2431,7 @@ window.siteVerExtra=function(ar){var velho=false;
 </script>
 <script>
 /* ===== aviso de atualização do site (versao.json) ===== */
-(function(){var FILE="index.html",MYV="2026-12-10-1900";
+(function(){var FILE="index.html",MYV="2026-12-10-2000";
   if(/[?&]embed=1/.test(location.search))return; /* aberto dentro do index: quem avisa é o index */
   window.SITE_VER={file:FILE,v:MYV,pub:null};var bar=null;
   function mostra(){if(bar)return;bar=document.createElement('div');bar.id='updBar';bar.setAttribute('role','status');
@@ -2442,5 +2449,18 @@ window.siteVerExtra=function(ar){var velho=false;
   setTimeout(checa,2500);setInterval(checa,60000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});addEventListener('focus',checa);
 })();
+</script>
+
+<script>
+/* ===== subgrupos do menu: abre/fecha e abre sozinho o que tem o item marcado ===== */
+(function(){
+  document.querySelectorAll('#tabs .nsg>.nsgh').forEach(function(h){h.onclick=function(e){e.preventDefault();e.stopPropagation();h.parentElement.classList.toggle('open');};});
+  function sync(){document.querySelectorAll('#tabs .nsg').forEach(function(g){var on=!!g.querySelector('a.on');if(g.classList.contains('has')!==on)g.classList.toggle('has',on);if(on&&!g.classList.contains('open'))g.classList.add('open');});}
+  var t=document.getElementById('tabs');if(t)new MutationObserver(sync).observe(t,{subtree:true,attributes:true,attributeFilter:['class']});sync();
+})();
+/* ===== capa: data da última importação dos histogramas (fica neste navegador) ===== */
+(function(){try{var m=0;['hg_rh','hg_eq','hg_alu'].forEach(function(k){var d=JSON.parse(localStorage.getItem(k)||'null');if(!d||!d.at)return;
+    var r=String(d.at).match(/(\d{2})\/(\d{2})\/(\d{4})\D+(\d{1,2}):(\d{2})/);if(!r)return;var t=new Date(+r[3],+r[2]-1,+r[1],+r[4],+r[5]).getTime();if(t>m)m=t;});
+  var el=document.getElementById('capaHist');if(el&&m)el.textContent='Atualizado em '+new Date(m).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});}catch(e){}})();
 </script>
 </body></html>

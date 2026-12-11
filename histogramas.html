@@ -818,9 +818,9 @@ function calc(D){
 const cnt=a=>{const m=new Map();a.forEach(x=>m.set(x,(m.get(x)||0)+1));return[...m].sort((a,b)=>b[1]-a[1])};
 
 /* ---------- UI base ---------- */
-const BOX=(n,t,k,b)=>`<section class="box rv" id="b${n}"><button class="boxh"><span class="ico">${ICO[n]}</span><div><div class="ey">${String(NAV.findIndex(x=>x[0]===n)+1).padStart(2,'0')} · ${esc(NAV.find(x=>x[0]===n)[1])}</div><div class="tt">${t}</div><div class="kk">${k}</div></div><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="cwrap"><div><div class="boxb">${b}</div></div></div></section>`;
+const BOX=(n,t,k,b)=>`<section class="box rv" id="b${n}"><button class="boxh"><span class="ico">${ICO[n]}</span><div><div class="ey">${String(NAV.filter(x=>x[0]!==1).findIndex(x=>x[0]===n)+1).padStart(2,'0')} · ${esc(NAV.find(x=>x[0]===n)[1])}</div><div class="tt">${t}</div><div class="kk">${k}</div></div><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="cwrap"><div><div class="boxb">${b}</div></div></div></section>`;
 const ICO={9:'<svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>',8:'<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 20c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3M1.5 18c.4-2 1.7-3.2 3.5-3.2M22.5 18c-.4-2-1.7-3.2-3.5-3.2"/></svg>',1:'<svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>',2:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',3:'<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>',4:'<svg viewBox="0 0 24 24"><path d="M4 20L10 4h4l6 16M7 14h10"/></svg>',5:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',6:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>',7:'<svg viewBox="0 0 24 24"><path d="M4 7h11M4 12h7M4 17h11M17 9l3 3-3 3"/></svg>'};
-const NAV=[[1,'Importar planilhas'],[2,'RDO dia a dia'],[3,'Modelo Interno'],[4,'Modelo VIA'],[5,'Histograma semanal'],[6,'Terceiros'],[8,'Equipe por setor'],[9,'Equipe ANO 04'],[7,'Conversões e pendências']];
+const NAV=[[1,'Importar planilhas'],[2,'RDO dia a dia'],[3,'Modelo Interno'],[4,'Modelo VIA'],[5,'Histograma semanal'],[6,'Terceiros'],[8,'Planilha de Efetivo'],[9,'Equipe ANO 04'],[7,'Conversões e pendências']];
 function copyTxt(t,btn){const ok=()=>{if(btn){const o=btn.textContent;btn.textContent='Copiado ✓';setTimeout(()=>btn.textContent=o,1600)}};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>fb());else fb();
   function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){alert('Não consegui copiar.')}a.remove()}}
@@ -840,14 +840,14 @@ function render(){
   $('#top').innerHTML=`<div class="ttl"><div class="pgk">Obra 429 · Irati/PR · efetivos e equipamentos</div><div class="pgt">Histogramas <span>· ${rng}</span></div></div>
     <div class="tright"><div class="chip"><label class="blk"><span class="cl">De</span><input type="date" id="r0" value="${iso(r0)}"></label><label class="blk"><span class="cl">Até</span><input type="date" id="r1" value="${iso(r1)}"></label></div>
     <div class="pseg"><button class="pbtn" id="hoje">Hoje</button><button class="pbtn" id="rSem">Esta semana</button><button class="pbtn" id="rMes">Este mês</button></div>
-    <button class="pbtn a4b" data-go="9"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>Equipe ANO 04</button><button class="pbtn" data-a3><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h10M7 16h6"/></svg>Resumo A3</button><button class="pbtn pri" id="xls"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Baixar Excel com tudo</button></div>`;
+    <button class="pbtn a4b" data-go="9"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>Equipe ANO 04</button><button class="pbtn pri" id="xls"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Baixar Excel com tudo</button></div>`;
   const incE=S.rh?(()=>{const c={av:0,af:0,'':0};S.rh.rows.forEach(p=>{if(p.adm!=null&&p.adm<=r1&&(p.dem==null||p.dem>r1)&&!isA4(p))c[stK(p.st)]++});
     return`<div class="ic"><div class="ir1"><span class="il">Efetivo próprio</span><span class="ib">${c['']} ativos</span><label class="tgl"><input type="checkbox" data-inc="av" ${S.inc.av?'checked':''}><i></i>incluir ${c.av} em aviso</label><label class="tgl"><input type="checkbox" data-inc="af" ${S.inc.af?'checked':''}><i></i>incluir ${c.af} afastados</label></div></div>`})():'';
   const incA=S.rh||S.eq?(()=>{const np=(S.rh?.rows||[]).filter(p=>isA4(p)&&p.adm!=null&&p.adm<=r1&&(p.dem==null||p.dem>r1)).length,ne=S.eq?eqRows().filter(e=>isL2(e.pre)&&on(e.mob,e.des,r1)).length:0,nt=linked().filter(x=>isL2(x.tag)&&on(x.mob,x.des,r1)).length;
     return`<div class="ic"><div class="ir1"><span class="il">Outro lote</span><label class="tgl"><input type="checkbox" data-inc="a4" ${S.inc.a4?'checked':''}><i></i>incluir Equipe ANO 04 (${np+nt} pessoas · ${ne} equip.)</label></div></div>`})():'';
   const incQ=S.eq?(()=>{let a=0,m=0;eqRows().forEach(e=>{if(on(e.mob,e.des,r1))isMan(e)?m++:a++});
     return`<div class="ic"><div class="ir1"><span class="il">Equipamentos</span><span class="ib">${a} em operação ou disponíveis</span><label class="tgl"><input type="checkbox" data-inc="mn" ${S.inc.mn!==false?'checked':''}><i></i>incluir ${m} em manutenção</label></div>${eqRows().some(e=>e.keep)?`<div class="ir2"><span class="ib obs" title="Próprio, fora da obra no momento, mas conta nos relatórios">CL 0019 (comboio) conta mesmo fora da obra</span></div>`:''}</div>`})():'';
-  const inc=`<div class="incs">${incE}${incQ}${incA}<span class="ir">${incE||incQ?'':'Importe as planilhas no item 1. '}O período vale para todos os relatórios (${nd} dia${one?'':'s'}).</span></div>`;
+  const inc=`<div class="incs">${incE}${incQ}${incA}<span class="ir">${incE||incQ?'':'Importe as planilhas pelo botão Importar planilhas. '}O período vale para todos os relatórios (${nd} dia${one?'':'s'}).</span></div>`;
   const WK=[];for(let k=7;k>=0;k--)WK.push(C(D-7*k));
   const spk=(f,cl)=>{const v=WK.map(f),mx=Math.max(1,...v),mn=Math.min(...v),rg=Math.max(1,mx-mn),pt=v.map((y,i)=>[i*(120/7),34-((y-mn)/rg)*28]);
     const ln=pt.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');return`<svg class="spk" viewBox="-3 -3 126 42" aria-hidden="true"><polygon points="0,40 ${ln} 120,40" fill="${cl}" opacity=".12"/><polyline points="${ln}" pathLength="1" fill="none" stroke="${cl}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pt[7][0]}" cy="${pt[7][1]}" r="3.4" fill="${cl}"/></svg>`};
@@ -860,7 +860,7 @@ function render(){
     ${kc('#8A95AB','Terceirizado',R.eqT,'equip.',dl(R.eqT,R7.eqT),r=>r.eqT)}</div></div></div>${inc}`;
   $('#mini').innerHTML=`<div class="mg"><span class="ml">Efetivo</span><span class="mt cnt" data-n="${R.moP+R.moT}">${R.moP+R.moT}</span><span class="mv"><i style="background:#7FA3E8"></i>Próprio <b class="cnt" data-n="${R.moP}">${R.moP}</b></span><span class="mv"><i style="background:var(--orange)"></i>Terceiro <b class="cnt" data-n="${R.moT}">${R.moT}</b></span></div><div class="mg"><span class="ml">Equipamentos</span><span class="mt cnt" data-n="${R.eqP+R.eqT}">${R.eqP+R.eqT}</span><span class="mv"><i style="background:var(--blue)"></i>Próprio <b class="cnt" data-n="${R.eqP}">${R.eqP}</b></span><span class="mv"><i style="background:#8A95AB"></i>Terceirizado <b class="cnt" data-n="${R.eqT}">${R.eqT}</b></span></div><span class="md">${fs(D)}</span>`;
   $('#side').innerHTML=`<div class="brandtile"><img src="${LOGO}" alt="Tripoloni"></div><div class="sidetitle">HISTOGRAMAS · OBRA 429<br>IRATI/PR</div>
-    <div class="navlbl">Navegação</div><nav class="nav"><a data-a3 class="a3l${document.body.classList.contains('a3on')?' on':''}"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h10M7 16h6"/></svg><span>Resumo A3</span></a>${NAV.map(([n,l])=>`<a data-b="${n}" class="${S.navOn===n&&!document.body.classList.contains('a3on')?'on':''}">${ICO[n]}<span>${l}</span>${n===7&&nPend?`<b class="pend">${nPend}</b>`:'<i class="dot"></i>'}</a>`).join('')}</nav>
+    <div class="navlbl">Navegação</div><nav class="nav"><a data-a3 class="a3l${document.body.classList.contains('a3on')?' on':''}"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h10M7 16h6"/></svg><span>Resumo</span></a><div class="navsg">Histogramas</div>${[5].map(n=>[n,NAV.find(x=>x[0]===n)[1]]).map(([n,l])=>`<a data-b="${n}" class="${S.navOn===n&&!document.body.classList.contains('a3on')?'on':''}">${ICO[n]}<span>${n===5?'Semanal':l}</span>${n===7&&nPend?`<b class="pend">${nPend}</b>`:'<i class="dot"></i>'}</a>`).join('')}<div class="navsg">Relatórios</div>${NAV.filter(x=>x[0]!==1&&x[0]!==5).map(([n,l])=>`<a data-b="${n}" class="${S.navOn===n&&!document.body.classList.contains('a3on')?'on':''}">${ICO[n]}<span>${n===5?'Semanal':l}</span>${n===7&&nPend?`<b class="pend">${nPend}</b>`:'<i class="dot"></i>'}</a>`).join('')}</nav>
     <div class="navlbl">Legenda</div><div class="legside"><span><i style="background:var(--navy)"></i>Próprios</span><span><i style="background:var(--orange)"></i>Terceiros</span><span><i style="background:#FFF3DF;border:1.5px solid var(--orange)"></i>Item novo (sem linha no modelo)</span></div>
     <div class="sidefoot">Período: <b>${rng}</b><br>Tripoloni Construtora · os dados ficam salvos neste navegador; nada sai do computador.</div>`;
 
@@ -868,8 +868,8 @@ function render(){
   const dz=(k,t,s)=>{const d=k==='op'?S.opf:k==='alu'?S.alu:S[k];return`<label class="dz ${d?'on':''}"><b>${t}</b><span>${s}</span>${d?`<em>${esc(d.file)} · ${d.rows.length} linhas · importado ${esc(d.at)}</em>`:''}${k==='eq'&&d&&d.rows.length&&d.rows.filter(x=>x.mob==null).length>d.rows.length*0.3?`<em class="bad">Atenção: ${d.rows.filter(x=>x.mob==null).length} de ${d.rows.length} equipamentos estão sem data de mobilização legível, então eles contam em todas as datas.</em>`:''}${S.msg[k]?`<em class="bad">${S.msg[k]}${d?' Os dados mostrados ainda são do arquivo importado antes.':''}</em>`:''}${d?`<button class="btn clr" data-clr="${k}">Limpar este</button>`:''}<input type="file" accept=".xlsx,.xls,.xlsm,.csv" data-k="${k}"></label>`};
   let h=BOX(1,'Importar planilhas','Os dados ficam salvos neste navegador até você importar de novo',
     `<div class="dzs">${dz('rh','1. Efetivo próprio','Use a planilha de controle "CONTROLE EFETIVO E HISTOGRAMA" (aba EFETIVO TOTAL, com encarregados e PJ) ou a planilha do RH ("efetivo 17.11.xlsx").')}${dz('eq','2. Relatório de equipamentos','Ex.: "Relatorio_Ativos_Filtrados". Usa Prefixo, Descrição, Proprietário, Data Mobilização e Desmobilização.')}${dz('alu','3. Equipamentos alugados (mão de obra dos terceiros)','Planilha "EQUIPAMENTOS ALUGADOS", aba banco de dados. Cada equipamento "COM OPERADOR" conta 1 terceiro entre a DATA MOB. e a DATA DESB.')}</div><div style="margin-top:10px"><button class="btn" data-clr="all">Limpar todos os relatórios importados</button></div>
-    <div class="note"><b>Regra de contagem:</b> uma pessoa conta no dia se foi admitida até ele e não tem demissão até ele. Um equipamento conta se foi mobilizado até o dia (ou não tem data de mobilização) e não foi desmobilizado até ele. A coluna Status do relatório não entra na conta; divergências aparecem no item 7. Equipamento é próprio quando o proprietário é TRIPOLONI.</div>
-    <div class="note">Terceiros (mão de obra): cada equipamento "COM OPERADOR" da planilha de equipamentos alugados conta 1 pessoa no período em que está na obra, mais as equipes de empreiteiras do item 6. Nada sai do computador: a leitura é feita aqui no navegador.</div>`);
+    <div class="note"><b>Regra de contagem:</b> uma pessoa conta no dia se foi admitida até ele e não tem demissão até ele. Um equipamento conta se foi mobilizado até o dia (ou não tem data de mobilização) e não foi desmobilizado até ele. A coluna Status do relatório não entra na conta; divergências aparecem em Conversões e pendências. Equipamento é próprio quando o proprietário é TRIPOLONI.</div>
+    <div class="note">Terceiros (mão de obra): cada equipamento "COM OPERADOR" da planilha de equipamentos alugados conta 1 pessoa no período em que está na obra, mais as equipes de empreiteiras de Terceiros. Nada sai do computador: a leitura é feita aqui no navegador.</div>`);
 
   /* 2 RDO */
   const rdK=S.rdoK==='mo'?'mo':'eq';
@@ -1033,7 +1033,7 @@ function render(){
       return`<tr><td>${esc(e.pre)}</td><td>${esc(e.tipo)}</td><td>${esc(e.prop)}</td><td><select class="in2 opq" data-p="${esc(PK(e.pre))}">${fnOpts(sel).replace('— sem função —','sem operador')}</select></td></tr>`}).join('')}</table>`}
   h+=BOX(6,'Terceiros (mão de obra)',`${R.moT} terceiros na data: ${R.lnk.length} ligados a equipamento e ${tOn} de empreiteiras`,
     `<div class="sub2">Equipamentos locados de terceiros e operadores (${R.lnk.length} operadores na data)</div>
-    <div class="note">${S.alu?`Regra: se o equipamento está na obra, a mão de obra vem com ele. Cada equipamento "COM OPERADOR" da planilha de alugados (${esc(S.alu.file)}) conta 1 operador/motorista, usando as datas de <b>mobilização e desmobilização do relatório de ativos</b>. ${S.eq?'Os que não estão no relatório ficam com a observação, mas não contam.':'<b>Importe o relatório de equipamentos</b>: sem ele, uso as datas da planilha de alugados.'} A função vem do subgrupo, mas você pode digitar (ou escolher na lista) a função de cada equipamento; vale só para aquele prefixo e fica salvo neste navegador. Apague o texto para voltar ao padrão.`:'Importe a planilha de equipamentos alugados no item 1 (item 3). Enquanto ela não for importada, uso a tabela de operadores que já vem no arquivo (versão de 16/11/2026).'}</div>
+    <div class="note">${S.alu?`Regra: se o equipamento está na obra, a mão de obra vem com ele. Cada equipamento "COM OPERADOR" da planilha de alugados (${esc(S.alu.file)}) conta 1 operador/motorista, usando as datas de <b>mobilização e desmobilização do relatório de ativos</b>. ${S.eq?'Os que não estão no relatório ficam com a observação, mas não contam.':'<b>Importe o relatório de equipamentos</b>: sem ele, uso as datas da planilha de alugados.'} A função vem do subgrupo, mas você pode digitar (ou escolher na lista) a função de cada equipamento; vale só para aquele prefixo e fica salvo neste navegador. Apague o texto para voltar ao padrão.`:'Importe a planilha de equipamentos alugados pelo botão Importar planilhas. Enquanto ela não for importada, uso a tabela de operadores que já vem no arquivo (versão de 16/11/2026).'}</div>
     ${S.alu||hasEq?`<div class="tbw">${tl}</div>`:'<div class="note bad">Importe a planilha de equipamentos alugados ou o relatório de equipamentos.</div>'}
     <div class="sub2">Equipes de empreiteiras (${tOn} em ${fd(D)})</div>
     <div class="tday"><div class="tdl"><span>Lançar para o dia</span><button class="b2 s" id="tPrev" aria-label="Dia anterior">◀</button><input type="date" class="in2" id="tD" value="${iso(TDl)}"><button class="b2 s" id="tNext" aria-label="Dia seguinte">▶</button><button class="b2 s" id="tHoje">Hoje</button><label class="tgl"><input type="checkbox" id="tAll" ${S.tAll?'checked':''}><i></i>mostrar equipes que já saíram</label></div>
@@ -1103,12 +1103,12 @@ function render(){
     <div class="sub2">Mão de obra (${moR.length})</div>${moT}
     <div class="sub2">Equipamentos (${eqR.length})</div>${hasEq?eqT:'<div class="note">Importe o relatório de equipamentos.</div>'}
     <div class="sub2">Comparativo equipamento x mão de obra</div><div class="note" style="margin-top:0">Total da obra por tipo de equipamento: quantos equipamentos e quantas pessoas da função que opera.</div>${cmT}
-    <div class="note">Data: ${fd(D)} (último dia do período). Vale o que está marcado em aviso, afastados e manutenção. Os terceiros que aparecem são os operadores dos equipamentos "COM OPERADOR". As equipes de empreiteiras (item 6) não têm setor na planilha, então não entram aqui.</div>
+    <div class="note">Data: ${fd(D)} (último dia do período). Vale o que está marcado em aviso, afastados e manutenção. Os terceiros que aparecem são os operadores dos equipamentos "COM OPERADOR". As equipes de empreiteiras (em Terceiros) não têm setor na planilha, então não entram aqui.</div>
     <details class="amap"><summary>Ajustar nomes de setor (${SA.raw.length})</summary><div class="note">As duas planilhas escrevem o setor de jeitos diferentes. Aqui você escolhe em qual setor cada nome entra. Fica salvo neste navegador.</div>
     <datalist id="dlA">${[...new Set(SA.raw.map(r=>r.a))].sort().map(a=>`<option>${esc(a)}</option>`).join('')}</datalist>
     <div class="tbw"><table class="tb st"><thead><tr><th style="text-align:left">Nome na planilha</th><th style="text-align:left">Origem</th><th>Qtd.</th><th style="text-align:left">Entra no setor</th></tr></thead><tbody>${SA.raw.map(r=>`<tr><td style="text-align:left">${esc(r.raw||'(vazio)')}</td><td style="text-align:left">${r.src}</td><td>${r.n}</td><td style="text-align:left"><input class="in2 arIn" list="dlA" data-raw="${esc(r.k)}" value="${esc(r.a)}"></td></tr>`).join('')}</tbody></table></div></details>`}
   const nP=areas0.reduce((a,x)=>a+x.pp.length+x.tt.length,0),nE=areas0.reduce((a,x)=>a+x.ee.length,0);
-  h+=BOX(8,'Equipe por setor',areas0.length?`${nP} pessoas e ${nE} equipamentos em ${fd(D)}, em ${areas0.length} setores · filtre por coluna`:'Importe as planilhas para ver as equipes',body);}
+  h+=BOX(8,'Planilha de Efetivo',areas0.length?`${nP} pessoas e ${nE} equipamentos em ${fd(D)}, em ${areas0.length} setores · filtre por coluna`:'Importe as planilhas para ver as equipes',body);}
 
   /* 9 equipe ANO 04 */
   {const L='text-align:left';const onA=p=>p.adm!=null&&p.adm<=D&&(p.dem==null||p.dem>D)&&!(stK(p.st)==='av'&&!S.inc.av)&&!(stK(p.st)==='af'&&!S.inc.af);
@@ -1409,7 +1409,7 @@ function a3Html(){
     <div class="a3c"><div class="a3ch"><b>Por subgrupo</b><span>cor = subgrupo, usada na tabela abaixo</span></div>${bars(eg,'Locados')}</div>
     <div class="a3c a3f"><div class="a3ch"><b>Frota por equipamento</b><span>ordem alfabética</span></div>${tab(eqL,EQG,'Equipamento','Próprios','Locados')}</div></section>
   </div></div>`}
-function openA3(){let v=$('#a3v');if(!v){$('.pane').insertAdjacentHTML('afterbegin','<div id="a3v"><div class="a3bar"><span>Resumo A3 · paisagem · o Ctrl+P já sai em A3</span><button class="pbtn pri" id="a3pr"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Imprimir / salvar PDF</button></div><div class="a3sc"><div class="a3w" id="a3w"></div></div></div>');v=$('#a3v')}
+function openA3(){let v=$('#a3v');if(!v){$('.pane').insertAdjacentHTML('afterbegin','<div id="a3v"><div class="a3bar"><span id="a3atu"></span><button class="pbtn" id="a3pr" title="Imprime o resumo em A3 paisagem"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Imprimir</button></div><div class="a3sc"><div class="a3w" id="a3w"></div></div></div>');v=$('#a3v')}
   $('#a3w').innerHTML=a3Html();document.body.classList.add('a3on');$$('#side nav a').forEach(a=>a.classList.toggle('on',a.hasAttribute('data-a3')));scrollTo(0,0);fitA3();
   const w=$('#a3w');w.classList.remove('play');void w.offsetWidth;w.classList.add('play');
   $$('#a3w .a3k b').forEach(el=>{const to=+el.textContent.replace(/\./g,'');if(RM)return;const t0=performance.now();const st=n=>{const p=Math.min(1,(n-t0)/650),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
@@ -1530,7 +1530,7 @@ function setorData(D){const M=new Map(),raw=new Map();
 
 if(S.alu)fixAlu(S.alu);
 render();
-try{if(S.rh||S.eq||S.alu)openA3()}catch(e){}
+try{openA3()}catch(e){}
 
 </script>
 <script>
@@ -1543,7 +1543,7 @@ try{if(S.rh||S.eq||S.alu)openA3()}catch(e){}
 </script>
 <script>
 /* ===== aviso de atualização do site (versao.json) ===== */
-(function(){var FILE="histogramas.html",MYV="2026-12-10-1900";
+(function(){var FILE="histogramas.html",MYV="2026-12-10-2000";
   if(/[?&]embed=1/.test(location.search))return; /* aberto dentro do index: quem avisa é o index */
   window.SITE_VER={file:FILE,v:MYV,pub:null};var bar=null;
   function mostra(){if(bar)return;bar=document.createElement('div');bar.id='updBar';bar.setAttribute('role','status');
@@ -1562,14 +1562,71 @@ try{if(S.rh||S.eq||S.alu)openA3()}catch(e){}
   document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});addEventListener('focus',checa);
 })();
 </script>
+<style>
+/* ===== Resumo sem cabeçalho: só a data de atualização das planilhas ===== */
+body.a3on #topw,body.a3on #prog,body.a3on #kp{display:none!important}
+body.a3on .pane{padding-top:18px}
+.a3bar{padding:0}
+.a3bar #a3atu{font-weight:700;color:var(--navy);font-size:15px}
+.a3bar #a3atu.vazio{color:#B5304A}
+.a3bar #a3pr{height:34px;font-size:13px}
+/* item 1 vira o painel do botão de importar (igual ao Saldo) */
+#app #b1{display:none!important}
+.navsg{font-size:12px;font-weight:700;color:var(--grey);padding:12px 12px 4px}
+#ioBtn{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;background:#001C54;color:#fff;border:0;border-radius:12px;padding:12px 16px;font:700 14px Calibri,Carlito,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,28,84,.28)}
+#ioBtn:hover{background:#0A2E7A}#ioBtn svg{width:17px;height:17px;stroke:#F2A93B;fill:none;stroke-width:2}
+#ioBtn .dot{width:8px;height:8px;border-radius:50%;background:#F2A93B;margin-left:2px}
+html:not(.embed) #ioBtn{left:auto;right:18px}
+html:not(.embed) #ioPanel{left:auto;right:18px}
+#ioPanel{position:fixed;left:18px;bottom:68px;z-index:61;width:min(860px,calc(100vw - 36px));max-height:calc(100vh - 96px);overflow:auto;background:#fff;border:1px solid #E1E6EE;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.22);padding:18px;display:none;font-family:Calibri,Carlito,Arial,sans-serif}
+#ioPanel.on{display:block;animation:fadeIn .25s both}
+#ioPanel h4{margin:0 0 4px;font-size:16px;color:#001C54}
+#ioPanel>p{margin:0;font-size:12.5px;color:#5B6B8C;line-height:1.45}
+#ioPanel .x{position:absolute;right:12px;top:12px;border:0;background:none;font-size:20px;color:#98A2B3;cursor:pointer;line-height:1}
+#ioBody .box{display:block!important;border:0;margin:0;box-shadow:none;opacity:1!important;transform:none!important}
+#ioBody .boxh{display:none}
+#ioBody .cwrap{grid-template-rows:1fr!important;opacity:1!important}
+#ioBody .boxb{padding:0;border-top:0}
+@media print{#ioBtn,#ioPanel{display:none!important}}
+</style>
 <script>
-/* ===== dentro do index: o menu do site leva a cada item (b1..b9) e o item visível volta para o menu ===== */
-(function(){if(!/[?&]embed=1/.test(location.search))return;
-  addEventListener('message',function(e){var d=e.data||{};if(d.trip!=='go'||!/^b\d+$/.test(d.sec||''))return;
-    var b=document.getElementById(d.sec);if(!b)return;try{if(typeof closeA3==='function')closeA3();}catch(x){}
-    b.classList.remove('closed');b.classList.add('in');b.scrollIntoView({behavior:'smooth',block:'start'});});
-  var last='';addEventListener('scroll',function(){var cur='';document.querySelectorAll('#app .box').forEach(function(b){if(b.getBoundingClientRect().top<170)cur=b.id;});
-    if(cur&&cur!==last){last=cur;try{parent.postMessage({trip:'sec',page:'hist',sec:cur},'*');}catch(x){}}},{passive:true});
+/* ===== botão de importar (igual ao Saldo), data de atualização e Resumo ===== */
+(function(){
+  var btn=document.createElement('button');btn.id='ioBtn';btn.type='button';
+  var pan=document.createElement('div');pan.id='ioPanel';
+  pan.innerHTML='<button class="x" type="button" aria-label="Fechar">&times;</button><h4>Importar planilhas</h4><p>Os dados ficam salvos neste navegador até você importar de novo.</p><div id="ioBody"></div>';
+  document.body.appendChild(btn);document.body.appendChild(pan);
+  btn.onclick=function(){pan.classList.toggle('on');};
+  pan.querySelector('.x').onclick=function(){pan.classList.remove('on');};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')pan.classList.remove('on');});
+  document.addEventListener('mousedown',function(e){if(pan.classList.contains('on')&&!pan.contains(e.target)&&!btn.contains(e.target))pan.classList.remove('on');});
+
+  /* data e hora da importação mais recente (rh, equipamentos, alugados) */
+  function quando(){var m=0;[S.rh,S.eq,S.alu].forEach(function(d){if(!d||!d.at)return;
+      var r=String(d.at).match(/(\d{2})\/(\d{2})\/(\d{4})\D+(\d{1,2}):(\d{2})/);if(!r)return;
+      var t=new Date(+r[3],+r[2]-1,+r[1],+r[4],+r[5]).getTime();if(t>m)m=t;});return m;}
+  function atu(){var m=quando(),el=document.getElementById('a3atu');
+    var tx=m?'Atualizado em '+new Date(m).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})+' às '+new Date(m).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Nenhuma planilha importada ainda';
+    if(el){el.textContent=tx;el.classList.toggle('vazio',!m);}
+    var falta=!(S.rh&&S.eq&&S.alu);
+    btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 21h14"/></svg>Importar planilhas'+(falta?'<span class="dot" title="Falta importar alguma planilha"></span>':'');}
+  function moveImp(){var b=document.querySelector('#app #b1'),body=document.getElementById('ioBody');if(!b||!body)return;
+    body.innerHTML='';b.classList.remove('closed');b.classList.add('in','play');body.appendChild(b);}
+  var r0=render;render=function(){r0.apply(this,arguments);moveImp();atu();};
+  var o0=openA3;openA3=function(){o0.apply(this,arguments);atu();avisa('res');};
+  moveImp();atu();
+
+  /* dentro do index: o menu do site escolhe Resumo ou o item, e o item visível volta para o menu */
+  var EMB=/[?&]embed=1/.test(location.search),last='';
+  function avisa(sec){if(!EMB||sec===last)return;last=sec;try{parent.postMessage({trip:'sec',page:'hist',sec:sec},'*');}catch(x){}}
+  if(!EMB)return;
+  addEventListener('message',function(e){var d=e.data||{};if(d.trip!=='go')return;
+    if(d.sec==='res'){openA3();return;}
+    if(!/^b\d+$/.test(d.sec||'')||d.sec==='b1')return;var b=document.getElementById(d.sec);if(!b)return;
+    closeA3();b.classList.remove('closed');b.classList.add('in');last=d.sec;
+    requestAnimationFrame(function(){b.scrollIntoView({behavior:'smooth',block:'start'});});});
+  addEventListener('scroll',function(){if(document.body.classList.contains('a3on'))return avisa('res');var cur='';
+    document.querySelectorAll('#app .box').forEach(function(b){if(b.id!=='b1'&&b.getBoundingClientRect().top<170)cur=b.id;});if(cur)avisa(cur);},{passive:true});
 })();
 </script>
 </body>
